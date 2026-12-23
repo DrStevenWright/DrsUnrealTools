@@ -1,6 +1,6 @@
 ---
 name: publish-release
-description: Publishes a new release of UE Test Tool from this repo - merges the open PR for the work (the user publishes pending work with /git:publish first), cleans up its branch, then tags, builds, releases and installs the exe. Use when the user says "Publish <version>", "Release <version>" or asks to make a new release.
+description: Publishes a new release of UE Test Tool from this repo - merges the open PR for the work (the user publishes pending work as a PR first), cleans up its branch, then tags, builds, releases and installs the exe. Use when the user says "Publish <version>", "Release <version>" or asks to make a new release.
 ---
 
 # Publish a release
@@ -20,9 +20,9 @@ Check the state: `git status --porcelain`, the current branch, and open PRs
 (`gh pr list --state open --json number,headRefName,url`).
 
 - **Uncommitted changes, or a branch with commits that aren't on main and no PR yet:** stop and ask the user to
-  run `/git:publish` (it's reserved for the user; don't invoke it or recreate its steps), then to say
-  "Publish <version>" again.
-- **A PR is open for the work** (e.g. the one `/git:publish` just opened):
+  open a PR for the work (in Claude Code, by running `/git:publish`; it's reserved for the user, so don't invoke it
+  or recreate its steps), then to say "Publish <version>" again.
+- **A PR is open for the work** (e.g. one the user just opened):
   1. Wait for its checks: `gh pr checks <number> --watch --fail-fast`. If they fail, stop and report; don't merge.
   2. Merge it with a merge commit, as this repo does: `gh pr merge <number> --merge`.
   3. Switch to main and update it: `git switch main`, then `git pull --ff-only`.
@@ -31,7 +31,7 @@ Check the state: `git status --porcelain`, the current branch, and open PRs
      `git rev-parse <branch>`. If it does, `git branch -D <branch>` (`-D` because git may not see the merge
      commit as containing it), then `git remote prune origin`. If not, leave the branch and say why.
 - **Leftover local branches** whose PRs merged earlier: mention them (`git branch --list`), but don't delete them;
-  the user's `/git:merged` handles those.
+  the user does that (in Claude Code, with `/git:merged`).
 - **Other open PRs** that aren't part of this work: mention them, but don't merge them.
 - **Already on a clean main** that matches origin: go straight to step 2.
 
