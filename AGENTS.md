@@ -1,7 +1,11 @@
-# DRS Unreal Tools: notes for working on the repo
+# AGENTS.md
 
-The READMEs are for users of the tools. Building and releasing are in the root `README.md`; developer-only details
-go here.
+Guidance for AI assistants working in this repository, DRS Unreal Tools. The READMEs are for people. Building and
+releasing are in the root [`README.md`](README.md).
+
+To make a release when the user asks for one ("Publish 0.3.0"), follow
+[`.claude/skills/publish-release/SKILL.md`](.claude/skills/publish-release/SKILL.md). It is in the open skill format:
+if your tool doesn't list it itself, read the file.
 
 ## UE Test Tool icon
 
