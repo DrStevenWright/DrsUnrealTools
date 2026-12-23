@@ -9,7 +9,7 @@ The UE Test Tool is an application that helps you launch Unreal Engine projects 
 - Can be run from anywhere (it does not need to live in a UE project's folder).
 - Preferences, customisations and recent selections are remembered.
 
-![UE Test Tool](../../docs/images/UETestTool.png)
+![UE Test Tool](../../Docs/images/UETestTool.png)
 
 ## Usage
 

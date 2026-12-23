@@ -24,12 +24,13 @@ Check the state: `git status --porcelain`, the current branch, and open PRs
   or recreate its steps), then to say "Publish <version>" again.
 - **A PR is open for the work** (e.g. one the user just opened):
   1. Wait for its checks: `gh pr checks <number> --watch --fail-fast`. If they fail, stop and report; don't merge.
-  2. Merge it with a merge commit, as this repo does: `gh pr merge <number> --merge`.
+  2. Squash merge it, using the PR title and description as the commit message:
+     `gh pr merge <number> --squash --subject "<title> (#<number>)" --body "<description>"`.
   3. Switch to main and update it: `git switch main`, then `git pull --ff-only`.
   4. Delete the merged branch, locally only. First confirm the PR merged with the branch's current tip:
      `gh pr view <number> --json state,headRefOid` must show `MERGED` and a `headRefOid` equal to
-     `git rev-parse <branch>`. If it does, `git branch -D <branch>` (`-D` because git may not see the merge
-     commit as containing it), then `git remote prune origin`. If not, leave the branch and say why.
+     `git rev-parse <branch>`. If it does, `git branch -D <branch>` (`-D` because git doesn't recognise
+     squash merges), then `git remote prune origin`. If not, leave the branch and say why.
 - **Leftover local branches** whose PRs merged earlier: mention them (`git branch --list`), but don't delete them;
   the user does that (in Claude Code, with `/git:merged`).
 - **Other open PRs** that aren't part of this work: mention them, but don't merge them.

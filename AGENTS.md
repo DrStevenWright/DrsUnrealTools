@@ -7,6 +7,15 @@ To make a release when the user asks for one ("Publish 0.3.0"), follow
 [`.claude/skills/publish-release/SKILL.md`](.claude/skills/publish-release/SKILL.md). It is in the open skill format:
 if your tool doesn't list it itself, read the file.
 
+## Conventions
+
+The shared conventions are [DevConventions](https://github.com/DrStevenWright/DevConventions), a submodule at
+`Conventions/`.
+
+- **Git:** [`Docs/GitWorkflow.md`](Docs/GitWorkflow.md), which builds on
+  [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits without a scope, no AI
+  attribution, and squash merges.
+
 ## UE Test Tool icon
 
 `Tools/UETestTool/Assets/UETestTool.ico` is generated; don't edit it by hand. Regenerate it after changing the

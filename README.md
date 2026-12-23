@@ -17,7 +17,8 @@ Shared/Drs.Unreal.Common/     Engine, project and map discovery; .ini handling; 
                               Reusable by future tools.
 Tools/UETestTool/             The UE Test Tool app (WPF, .NET 10).
 Tests/Drs.Unreal.Common.Tests/
-docs/images/                  Screenshots used by the READMEs.
+Docs/                         Git workflow, and the screenshots used by the READMEs.
+Conventions/                  Shared conventions (the DevConventions submodule). Not needed to build.
 scripts/release.ps1           Tags a release, waits for it to build and installs it.
 ```
 
