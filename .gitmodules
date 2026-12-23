@@ -1,0 +1,3 @@
+[submodule "Conventions"]
+	path = Conventions
+	url = https://github.com/DrStevenWright/DevConventions.git
