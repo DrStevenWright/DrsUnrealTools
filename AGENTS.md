@@ -12,7 +12,7 @@ if your tool doesn't list it itself, read the file.
 The shared conventions are [DevConventions](https://github.com/DrStevenWright/DevConventions), a submodule at
 `Conventions/`.
 
-- **Git:** [`Docs/GitWorkflow.md`](Docs/GitWorkflow.md), which builds on
+- **Git:** [`ProjectRules/GitWorkflow.md`](ProjectRules/GitWorkflow.md), which builds on
   [`Conventions/GitWorkflow.md`](Conventions/GitWorkflow.md). In short: Conventional Commits without a scope, no AI
   attribution, and squash merges.
 
